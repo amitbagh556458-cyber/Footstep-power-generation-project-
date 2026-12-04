@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#050816">
+<title>FOOTSTEP | Energy Revolution</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap');
+:root{--bg:#050816;--panel:#0d1830;--cyan:#35f2ff;--blue:#5475ff;--text:#eef7ff;--muted:#a7b7ce;--line:rgba(91,224,255,.2)}
+*{box-sizing:border-box;margin:0;padding:0;scroll-behavior:smooth}
+body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;z-index:-2;background:radial-gradient(circle at 15% 15%,#142d61 0,transparent 35%),radial-gradient(circle at 85% 75%,#063e50 0,transparent 32%),linear-gradient(135deg,#050816,#081126 60%,#050816)}
+body:after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.16;background-image:linear-gradient(rgba(75,205,255,.12) 1px,transparent 1px),linear-gradient(90deg,rgba(75,205,255,.12) 1px,transparent 1px);background-size:48px 48px;mask-image:linear-gradient(to bottom,black,transparent 85%)}
+a{color:inherit;text-decoration:none}
+nav{height:76px;position:fixed;inset:0 0 auto;z-index:20;display:flex;align-items:center;justify-content:space-between;padding:0 7%;background:rgba(4,10,25,.78);backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}
+.logo{font:800 20px Orbitron,sans-serif;letter-spacing:2px;color:var(--cyan)}.logo b{color:white}
+nav ul{display:flex;gap:27px;list-style:none;font-size:13px;color:#d3e3f5}
+nav a:hover{color:var(--cyan)}
+.menu{display:none;background:none;border:1px solid var(--line);color:var(--cyan);padding:8px 12px;border-radius:8px}
+.hero{min-height:100vh;display:grid;place-items:center;text-align:center;padding:130px 7% 75px;position:relative}
+.hero-inner{max-width:950px;animation:rise 1s ease both}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;padding:10px 16px;border:1px solid var(--line);border-radius:30px;color:var(--cyan);font:600 11px Orbitron;letter-spacing:2px;background:#0b1a2caa}
+.pulse{width:7px;height:7px;background:var(--cyan);border-radius:50%;box-shadow:0 0 15px var(--cyan);animation:pulse 1.5s infinite}
+h1{font:800 clamp(43px,8vw,92px)/1.05 Orbitron,sans-serif;letter-spacing:-3px;margin:28px 0 22px}
+h1 span,.gradient{background:linear-gradient(90deg,#fff,var(--cyan),#7790ff);background-clip:text;color:transparent}
+.hero p{max-width:760px;margin:auto;color:var(--muted);font-size:17px;line-height:1.9}
+.actions{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin-top:34px}
+.btn{padding:14px 22px;border-radius:9px;font-weight:700;font-size:13px;letter-spacing:.5px;transition:.3s;border:1px solid var(--cyan)}
+.btn.primary{background:var(--cyan);color:#04101c;box-shadow:0 0 28px #35f2ff44}
+.btn.ghost{color:var(--cyan);background:#0a1729}
+.btn:hover{transform:translateY(-4px);box-shadow:0 0 28px #35f2ff55}
+.energy-core{width:190px;height:190px;margin:58px auto 0;border:1px solid #35f2ff88;border-radius:50%;display:grid;place-items:center;position:relative;box-shadow:0 0 55px #35f2ff20,inset 0 0 35px #35f2ff12}
+.energy-core:before,.energy-core:after{content:"";position:absolute;inset:13px;border:1px dashed #35f2ff88;border-radius:50%;animation:spin 18s linear infinite}
+.energy-core:after{inset:-12px;border-color:#718dff66;animation-direction:reverse;animation-duration:25s}
+.core-icon{font-size:65px;filter:drop-shadow(0 0 18px var(--cyan));animation:float 3s ease-in-out infinite}
+.scroll{margin-top:30px;color:#7f96b2;font-size:10px;letter-spacing:3px}
+section{padding:105px 8%;scroll-margin-top:70px}
+.section-head{text-align:center;margin:0 auto 48px;max-width:760px}
+.kicker{font:600 11px Orbitron;color:var(--cyan);letter-spacing:3px;margin-bottom:14px}
+h2{font:700 clamp(28px,4.5vw,46px) Orbitron,sans-serif;margin-bottom:14px}
+.section-head p,.muted{color:var(--muted);line-height:1.85}
+.glass{background:linear-gradient(135deg,#11213cdd,#091326ee);border:1px solid var(--line);border-radius:20px;box-shadow:0 20px 70px #0004}
+.about{padding:38px 42px;display:grid;grid-template-columns:1fr 190px;gap:30px;align-items:center}
+.about h3{font:600 21px Orbitron;color:var(--cyan);margin-bottom:16px}
+.about p{color:var(--muted);line-height:2}
+.about-mark{width:160px;height:160px;border-radius:50%;display:grid;place-items:center;border:1px solid #35f2ff66;color:var(--cyan);font:700 40px Orbitron;box-shadow:0 0 35px #35f2ff18,inset 0 0 30px #35f2ff12}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.card{padding:27px 24px;transition:.35s;position:relative;overflow:hidden}
+.card:before{content:"";position:absolute;inset:0;background:linear-gradient(120deg,transparent,#35f2ff0c,transparent);transform:translateX(-100%);transition:.6s}
+.card:hover{transform:translateY(-8px);border-color:#35f2ff88;box-shadow:0 18px 45px #0005}
+.card:hover:before{transform:translateX(100%)}
+.icon{font-size:31px;margin-bottom:19px}
+.card h3{font:600 16px Orbitron;color:var(--cyan);margin-bottom:12px}
+.card p{color:var(--muted);font-size:13px;line-height:1.85}
+.steps{max-width:900px;margin:auto;display:grid;gap:18px}
+.step{display:grid;grid-template-columns:58px 1fr;gap:20px;padding:24px 26px;align-items:start}
+.num{height:48px;width:48px;border-radius:14px;border:1px solid var(--cyan);display:grid;place-items:center;color:var(--cyan);font:700 15px Orbitron;box-shadow:0 0 18px #35f2ff18}
+.step h3{font:600 16px Orbitron;margin:2px 0 9px;color:#e8fbff}
+.step p{color:var(--muted);line-height:1.85;font-size:14px}
+.dashboard{max-width:950px;margin:auto;padding:32px}
+.dash-top{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap;margin-bottom:27px}
+.dash-top h3{font:600 16px Orbitron}
+.status{font-size:11px;color:#61ffb0;letter-spacing:1px}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+.metric{padding:23px;background:#071226;border:1px solid #35f2ff20;border-radius:14px}
+.metric small{color:var(--muted);font-size:10px;letter-spacing:1.5px}
+.metric strong{display:block;font:700 clamp(25px,4vw,36px) Orbitron;color:var(--cyan);margin-top:13px}
+.progress-label{display:flex;justify-content:space-between;color:var(--muted);font-size:12px;margin:28px 0 10px}
+.track{height:9px;background:#24334b;border-radius:20px;overflow:hidden}
+.bar{height:100%;width:0;background:linear-gradient(90deg,var(--blue),var(--cyan));border-radius:20px;box-shadow:0 0 18px var(--cyan);transition:width .4s}
+.controls{display:flex;gap:12px;flex-wrap:wrap;margin-top:25px}
+button{cursor:pointer;font:700 12px Inter;letter-spacing:.5px;padding:13px 18px;border:1px solid var(--cyan);border-radius:8px;background:var(--cyan);color:#06101d;transition:.25s}
+button.secondary{background:transparent;color:var(--cyan)}
+button:hover{transform:translateY(-3px);box-shadow:0 0 20px #35f2ff55}
+.message{margin-top:20px;padding:17px;border-left:3px solid var(--cyan);background:#35f2ff0d;color:var(--cyan);font-size:13px;line-height:1.7}
+.note{font-size:11px;color:#8296b0;line-height:1.7;margin-top:15px}
+.future{padding:38px 42px}.future h3{font:600 20px Orbitron;color:var(--cyan);margin-bottom:15px}.future p{color:var(--muted);line-height:2}
+.team{text-align:center;padding:55px 25px}.team h2{font-size:clamp(25px,5vw,42px)}.team p{max-width:690px;margin:auto;color:var(--muted);line-height:1.9}
+.team .motto{font:700 13px Orbitron;color:var(--cyan);letter-spacing:2px;margin-top:25px}
+footer{text-align:center;padding:38px 20px;border-top:1px solid var(--line);color:#8195af;font-size:12px;line-height:2}
+footer b{font:700 15px Orbitron;color:var(--cyan);letter-spacing:2px}
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .8s,transform .8s}.reveal.visible{opacity:1;transform:none}
+@keyframes spin{to{transform:rotate(360deg)}}@keyframes pulse{50%{opacity:.3;transform:scale(.7)}}@keyframes float{50%{transform:translateY(-9px)}}@keyframes rise{from{opacity:0;transform:translateY(25px)}to{opacity:1;transform:none}}
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,1fr)}nav{padding:0 5%}}
+@media(max-width:650px){nav{height:66px}.menu{display:block}nav ul{display:none;position:absolute;top:66px;left:0;right:0;background:#071226;padding:20px 7%;flex-direction:column;border-bottom:1px solid var(--line)}nav ul.open{display:flex}.hero{padding-top:115px}section{padding:78px 6%}.about{grid-template-columns:1fr;padding:27px}.about-mark{display:none}.grid{grid-template-columns:1fr}.metrics{grid-template-columns:1fr}.dashboard{padding:22px}.step{padding:20px 16px;grid-template-columns:48px 1fr;gap:13px}.num{width:42px;height:42px}.energy-core{width:155px;height:155px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<nav>
+  <a class="logo" href="#home">FOOTSTEP<b>⚡</b></a>
+  <button class="menu" id="menuBtn" aria-label="Toggle navigation">MENU</button>
+  <ul id="navLinks">
+    <li><a href="#home">Home</a></li><li><a href="#about">About</a></li><li><a href="#working">Working</a></li><li><a href="#technology">Technology</a></li><li><a href="#dashboard">Dashboard</a></li>
+  </ul>
+</nav>
+
+<header class="hero" id="home">
+ <div class="hero-inner">
+  <div class="eyebrow"><i class="pulse"></i> INNOVATION • TECHNOLOGY • ENERGY</div>
+  <h1>TURN EVERY STEP<br>INTO <span>ENERGY.</span></h1>
+  <p>What if every step we take could contribute to a more sustainable future? Discover our Arduino-based Footstep Power Generation project — an exploration of converting human movement into useful electrical energy.</p>
+  <div class="actions"><a class="btn primary" href="#about">EXPLORE PROJECT ↗</a><a class="btn ghost" href="#dashboard">INTERACTIVE DEMO</a></div>
+  <div class="energy-core"><div class="core-icon">⚡</div></div>
+  <div class="scroll">SCROLL TO EXPLORE&nbsp; ↓</div>
+ </div>
+</header>
+
+<section id="about" class="reveal">
+ <div class="section-head"><div class="kicker">01 / THE CONCEPT</div><h2>ABOUT THE <span class="gradient">PROJECT</span></h2><p>Understanding the science behind every step.</p></div>
+ <div class="glass about">
+  <div><h3>What is Footstep Power Generation?</h3><p>Footstep Power Generation is an energy-harvesting concept that explores how mechanical energy produced by human movement can be converted into electrical energy. Whenever a person walks, their body applies force to the ground. A specially designed harvesting mechanism can capture a portion of this mechanical input and convert it into electrical output. In our project, an Arduino UNO serves as the control and monitoring unit. It can process sensor information, count detected footsteps and display measured electrical values. The central aim is to connect physics, electronics and programming in one practical demonstration while exploring the possibilities and limitations of sustainable energy solutions.</p></div>
+  <div class="about-mark">⚡</div>
+ </div>
+</section>
+
+<section class="reveal">
+ <div class="section-head"><div class="kicker">02 / OUR MISSION</div><h2>PROJECT <span class="gradient">OBJECTIVES</span></h2><p>What we aim to understand, demonstrate and improve.</p></div>
+ <div class="grid">
+  <article class="glass card"><div class="icon">⚡</div><h3>ENERGY HARVESTING</h3><p>Explore how mechanical energy from footsteps can be converted into electrical energy using an appropriate energy-harvesting element.</p></article>
+  <article class="glass card"><div class="icon">🔬</div><h3>SCIENTIFIC LEARNING</h3><p>Understand the relationship between mechanical force, electrical output, voltage, sensors and electronic circuits through hands-on experimentation.</p></article>
+  <article class="glass card"><div class="icon">🤖</div><h3>SMART MONITORING</h3><p>Use an Arduino UNO to process sensor information, count detected footsteps and display useful measurements from the system.</p></article>
+  <article class="glass card"><div class="icon">🌍</div><h3>SUSTAINABLE THINKING</h3><p>Investigate ways to recover a small portion of otherwise unused mechanical energy in places with regular human movement.</p></article>
+ </div>
+</section>
+
+<section id="working" class="reveal">
+ <div class="section-head"><div class="kicker">03 / THE PROCESS</div><h2>HOW DOES IT <span class="gradient">WORK?</span></h2><p>From a person's step to the information shown by the monitoring system.</p></div>
+ <div class="steps">
+  <article class="glass step"><div class="num">01</div><div><h3>MECHANICAL PRESSURE</h3><p>When a person steps on the specially designed platform, their body applies mechanical force to its surface. This movement provides the mechanical input for the energy-harvesting mechanism.</p></div></article>
+  <article class="glass step"><div class="num">02</div><div><h3>ENERGY CONVERSION</h3><p>An energy-harvesting element converts a portion of the mechanical input into electrical energy. The amount of output depends on the technology, applied force and design of the platform.</p></div></article>
+  <article class="glass step"><div class="num">03</div><div><h3>ELECTRICAL CONDITIONING</h3><p>The generated output may need conditioning before it can be used. Depending on the circuit, this stage can involve rectification, voltage regulation and energy storage.</p></div></article>
+  <article class="glass step"><div class="num">04</div><div><h3>ARDUINO PROCESSING</h3><p>The Arduino UNO acts as the brain of the monitoring system. It receives information from the connected sensing circuit, processes the input and keeps track of detected footsteps according to its program.</p></div></article>
+  <article class="glass step"><div class="num">05</div><div><h3>MONITORING & DISPLAY</h3><p>The system can display the detected footstep count and measured electrical output. A programmed milestone message can appear whenever the count reaches another multiple of twenty.</p></div></article>
+ </div>
+</section>
+
+<section id="technology" class="reveal">
+ <div class="section-head"><div class="kicker">04 / THE HARDWARE</div><h2>TECHNOLOGY <span class="gradient">BEHIND IT</span></h2><p>The main roles in an Arduino-based energy-harvesting demonstration.</p></div>
+ <div class="grid">
+  <article class="glass card"><div class="icon">🔵</div><h3>ARDUINO UNO</h3><p>Arduino UNO is a microcontroller development board based on the ATmega328P. It can read sensor inputs, process information and control connected output devices using a program uploaded to the board.</p></article>
+  <article class="glass card"><div class="icon">⚙️</div><h3>ENERGY HARVESTER</h3><p>The harvesting element converts mechanical input into electrical output. The exact conversion method depends on the component and mechanism selected for the physical project.</p></article>
+  <article class="glass card"><div class="icon">🔌</div><h3>ELECTRICAL CIRCUIT</h3><p>The supporting circuit handles the generated electrical output. Depending on the design, it may include rectification, voltage conditioning, protection and storage components.</p></article>
+  <article class="glass card"><div class="icon">📊</div><h3>MONITORING SYSTEM</h3><p>The monitoring system observes footstep events and electrical measurements. It makes the system's behaviour easier to understand, demonstrate and evaluate.</p></article>
+ </div>
+</section>
+
+<section id="dashboard" class="reveal">
+ <div class="section-head"><div class="kicker">05 / INTERACTIVE SIMULATION</div><h2>ENERGY <span class="gradient">DASHBOARD</span></h2><p>Try the website's demonstration controls and watch the counters respond.</p></div>
+ <div class="glass dashboard">
+  <div class="dash-top"><h3>⚡ SYSTEM MONITOR</h3><div class="status">● DEMO MODE ACTIVE</div></div>
+  <div class="metrics">
+   <div class="metric"><small>FOOTSTEP COUNT</small><strong id="steps">0</strong></div>
+   <div class="metric"><small>ILLUSTRATIVE VOLTAGE</small><strong><span id="voltage">0.00</span> V</strong></div>
+   <div class="metric"><small>20-STEP MILESTONES</small><strong id="milestone">0</strong></div>
+  </div>
+  <div class="progress-label"><span>NEXT MILESTONE</span><span id="progressText">0 / 20</span></div>
+  <div class="track"><div class="bar" id="progress"></div></div>
+  <div class="controls"><button id="stepBtn">＋ SIMULATE FOOTSTEP</button><button class="secondary" id="resetBtn">RESET SYSTEM ↺</button></div>
+  <div class="message" id="message" aria-live="polite">SYSTEM READY. WAITING FOR FIRST FOOTSTEP...</div>
+  <p class="note">IMPORTANT: This is a browser-based simulation only. The displayed voltage is randomly generated for demonstration and is not a real measurement from your Arduino hardware. Actual readings require a correctly connected and safely conditioned measurement circuit.</p>
+ </div>
+</section>
+
+<section class="reveal">
+ <div class="section-head"><div class="kicker">06 / REAL-WORLD POSSIBILITIES</div><h2>APPLICATIONS & <span class="gradient">ADVANTAGES</span></h2><p>Where could footstep energy harvesting be explored?</p></div>
+ <div class="grid">
+  <article class="glass card"><div class="icon">🏢</div><h3>PUBLIC BUILDINGS</h3><p>Energy-harvesting floor systems could be studied in public buildings where people walk frequently throughout the day.</p></article>
+  <article class="glass card"><div class="icon">🚉</div><h3>TRANSPORT HUBS</h3><p>Busy stations and transit areas offer opportunities to research systems that capture small amounts of energy from repeated foot traffic.</p></article>
+  <article class="glass card"><div class="icon">🏫</div><h3>EDUCATION</h3><p>Schools and colleges can use projects like this to teach physics, electronics, programming, measurement and practical problem-solving.</p></article>
+  <article class="glass card"><div class="icon">💡</div><h3>LOW-POWER USES</h3><p>With suitable storage and power management, harvested energy may support selected low-power applications. Practical output and efficiency must be tested.</p></article>
+ </div>
+</section>
+
+<section class="reveal">
+ <div class="section-head"><div class="kicker">07 / WHAT COMES NEXT</div><h2>THE <span class="gradient">FUTURE SCOPE</span></h2><p>Every prototype is a starting point for better ideas.</p></div>
+ <div class="glass future"><h3>From a working concept to a smarter system</h3><p>Our project introduces the fundamental idea of harvesting energy from footsteps and monitoring the system with an Arduino. Future development could focus on improving the mechanical platform, testing more efficient harvesting elements and designing better energy-storage and power-management circuits. The monitoring side could be expanded with a larger display, more accurate sensing, wireless data transfer and a record of measurements over time. Each improvement would need to be tested carefully so that the system's actual output, efficiency, reliability and limitations are understood. The long-term vision is to show how everyday human movement can contribute, on a small scale, to innovative energy solutions.</p></div>
+</section>
+
+<section class="reveal">
+ <div class="glass team"><div class="kicker">BUILT THROUGH TEAMWORK</div><h2>THREE MINDS. <span class="gradient">ONE VISION.</span></h2><p>One idea, three minds and countless possibilities. This project represents curiosity, experimentation and teamwork — learning how science and technology can come together to solve real-world challenges.</p><div class="motto">WE ARE THE RAISERS. WE BUILD. WE LEARN. WE INNOVATE.</div></div>
+</section>
+
+<footer><b>FOOTSTEP ⚡ ENERGY GENERATION</b><br>Arduino-Based Energy Harvesting Project<br>Designed with curiosity. Powered by innovation.<br>© 2026 • STUDENT INNOVATION PROJECT</footer>
+
+<script>
+const $ = id => document.getElementById(id);
+let count = 0;
+function updateDashboard(){
+  $("steps").textContent = count;
+  $("milestone").textContent = Math.floor(count / 20);
+  const within = count % 20;
+  $("progress").style.width = (within / 20 * 100) + "%";
+  $("progressText").textContent = within + " / 20";
+}
+$("stepBtn").addEventListener("click", () => {
+  count++;
+  $("voltage").textContent = (0.35 + Math.random() * 1.15).toFixed(2);
+  updateDashboard();
+  if(count % 20 === 0){
+    $("message").textContent = `⚡ MILESTONE ACHIEVED! ${count} FOOTSTEPS COMPLETED. ANOTHER STEP FORWARD!`;
+  } else {
+    $("message").textContent = `SYSTEM ACTIVE. ${20 - (count % 20)} MORE FOOTSTEP${20 - (count % 20) === 1 ? "" : "S"} UNTIL THE NEXT MILESTONE.`;
+  }
+});
+$("resetBtn").addEventListener("click", () => {
+  count = 0;
+  $("voltage").textContent = "0.00";
+  updateDashboard();
+  $("message").textContent = "SYSTEM RESET. READY FOR NEW FOOTSTEPS.";
+});
+$("menuBtn").addEventListener("click", () => $("navLinks").classList.toggle("open"));
+document.querySelectorAll("#navLinks a").forEach(link => link.addEventListener("click", () => $("navLinks").classList.remove("open")));
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if(entry.isIntersecting){ entry.target.classList.add("visible"); observer.unobserve(entry.target); }
+  });
+},{threshold:.12});
+document.querySelectorAll(".reveal").forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
